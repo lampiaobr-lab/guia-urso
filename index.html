@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guia das Guildas do Urso</title>
-<meta name="claude:search" content="Guia ilustrado do Jogo do Urso da live Lampaa na Twitch. Mostra, com um chat e uma tela de live animados, como criar uma guilda, convidar e aceitar ursos e ver o ranking. Tem tabela de comandos, regras rápidas e espaço para Dungeon e GvG. Estilo noturno com fogo, ouro e ursos desenhados.">
+<meta name="claude:search" content="Guia ilustrado do Jogo do Urso da live Lampaa na Twitch. Mostra, com um chat e uma tela de live animados, como criar uma guilda, convidar e aceitar ursos e ver o ranking. Tem tabela de comandos, regras rápidas e como entrar na Dungeon e jogar o GvG. Estilo noturno com fogo, ouro e ursos desenhados.">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: guia de jogo de taverna, caloroso e direto, falando com a galera do chat
    IDEA: um pergaminho de guilda pendurado na fogueira da live Urso em Chamas
    PICTURE: simulador ao vivo, chat da Twitch de um lado e tela da live do outro, com os ursos do jogo
    COLOUR and TYPE: noite #0f1220, creme #f3e6cc, ouro #f2b544, vermelho #c8322a, fogo #ff7a2a; Shippori Mincho B1 + Zen Kaku Gothic New
-   LAYOUT: topo com os ursos, simulador, regras e comandos lado a lado, Dungeon e GvG em breve */
+   LAYOUT: topo com os ursos, simulador, regras e comandos lado a lado, Dungeon e GvG no fim */
 :root{color-scheme:dark;--bg:#0f1220;--bg2:#171a2c;--ink:#f3e6cc;--mut:#c9bba0;--ouro:#f2b544;--verm:#c8322a;--fogo:#ff7a2a;--tw:#9146ff;--linha:rgba(242,181,68,.22)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -48,7 +48,7 @@ a{color:var(--ouro)}
   <div class="in">
     <div>
       <h1>Guia das <span>Guildas</span> do Urso</h1>
-      <p>Junte até 5 ursos numa guilda, suba de nível com a galera e se prepare para as Dungeons e as batalhas de guilda que estão chegando. Tudo pelo chat da live, sem sair da Twitch.</p>
+      <p>Junte até 5 ursos numa guilda, suba de nível com a galera e enfrente a Dungeon e as batalhas de guilda (GvG) juntos. Tudo pelo chat da live, sem sair da Twitch.</p>
       <div class="chip">Perdeu o link? Digite <code>!guia</code> no chat</div>
       <nav class="nav">
         <a href="#comecar">1. Tenha seu urso</a><a href="#simulador">2. Veja na prática</a><a href="#regras">3. Regras</a><a href="#comandos">4. Comandos</a><a href="#embreve">5. Dungeon e GvG</a>
@@ -183,24 +183,30 @@ td:first-child{white-space:nowrap}
 
 <style>
 .breve .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
-.bc{position:relative;overflow:hidden;border-radius:16px;padding:22px;border:1px dashed rgba(242,181,68,.45);background:linear-gradient(160deg,rgba(200,50,42,.18),rgba(15,18,32,.6))}
-.bc h3{font-size:26px;display:flex;align-items:center;gap:10px}
-.bc .tag{font-family:'Zen Kaku Gothic New',sans-serif;font-size:12px;font-weight:900;letter-spacing:.12em;background:var(--ouro);color:#1a0d0a;border-radius:6px;padding:2px 8px}
-.bc p{color:var(--mut);margin:10px 0 0}
-.bc svg.cena{display:block;width:100%;height:120px;margin-top:10px}
+.bc{position:relative;overflow:hidden;border-radius:16px;padding:22px;border:1px solid rgba(242,181,68,.45);background:linear-gradient(160deg,rgba(200,50,42,.18),rgba(15,18,32,.6))}
+.bc h3{font-size:28px}
+.bc .quem{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--ouro);margin-top:4px}
+.bc svg.cena{display:block;width:100%;height:120px;margin:10px 0 4px}
 .bc .tocha{transform-origin:center bottom;animation:tocha 1s ease-in-out infinite alternate}
 @keyframes tocha{to{transform:scale(1.08,1.18)}}
+.passo{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;counter-reset:p}
+.passo li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.passo li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--verm);border:2px solid var(--ouro);font-weight:900}
+.premio{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.premio span{flex:none;background:rgba(242,181,68,.12);border:1px solid var(--linha);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}
+.premio b{color:var(--ouro)}
+.nota2{color:var(--mut);font-size:14px;margin:12px 0 0}
 @media(max-width:700px){.breve .grid{grid-template-columns:1fr}}
 .rod{text-align:center;color:var(--mut);font-size:14px}
 </style>
 <section class="band breve" id="embreve">
   <div class="in">
     <h2>Dungeon e GvG</h2>
-    <p style="color:var(--mut);max-width:62ch">Estão sendo forjados agora. Quando chegarem, este guia ganha o passo a passo completo, com a mesma demonstração ali de cima. Já dá para adiantar uma coisa: a guilda inteira vai precisar estar presente no chat da live para entrar.</p>
+    <p style="color:var(--mut);max-width:62ch">Com a guilda montada, dá para enfrentar a Dungeon juntos ou desafiar outra guilda. A batalha aparece animada na tela da live. Regra de ouro: <b style="color:var(--ouro)">a guilda inteira precisa estar na live</b> (assistindo, ou tendo mandado algum comando do urso nos últimos 15 minutos).</p>
     <div class="grid">
       <div class="bc">
-        <h3>Dungeon <span class="tag">EM BREVE</span></h3>
-        <p>Sua guilda entra junta e enfrenta um chefe.</p>
+        <h3>Dungeon</h3>
+        <div class="quem">A GUILDA CONTRA 3 SALAS E UM CHEFE</div>
         <svg class="cena" viewBox="0 0 400 120" aria-hidden="true">
           <path d="M120 120 V50 Q200 -10 280 50 V120Z" fill="#1a0d0a" stroke="#f2b544" stroke-width="3"/>
           <path d="M150 120 V64 Q200 22 250 64 V120Z" fill="#05060c"/>
@@ -208,16 +214,32 @@ td:first-child{white-space:nowrap}
           <rect x="88" y="60" width="8" height="40" fill="#6b4a2c"/><path class="tocha" d="M92 34 C102 46 100 56 92 60 C84 56 82 46 92 34Z" fill="#ff7a2a"/>
           <rect x="304" y="60" width="8" height="40" fill="#6b4a2c"/><path class="tocha" d="M308 34 C318 46 316 56 308 60 C300 56 298 46 308 34Z" fill="#ff7a2a"/>
         </svg>
+        <ol class="passo">
+          <li><span>Junte a guilda toda na live.</span></li>
+          <li><span>O líder digita <code>!guild dungeon</code>.</span></li>
+          <li><span>Os ursos entram sozinhos: 3 salas com 5 monstros cada e, no fim, o <b>Oni da Montanha de Fogo</b>.</span></li>
+          <li><span>Assista na tela: a cada monstro que cai, a guilda inteira ganha XP.</span></li>
+        </ol>
+        <div class="premio"><span>Cada monstro: <b>+2 XP</b></span><span>Chefe: <b>+20 XP</b></span><span>Máximo: <b>+50 XP</b> por urso</span></div>
+        <p class="nota2">Não é fácil: mais ou menos metade das guildas derruba o chefe. O Oni dá clavadas fortes, a cada 3 turnos solta o Rugido de Brasa (acerta todo mundo) e, com menos da metade da vida, entra em Fúria. Entre as salas os ursos recuperam um pouco de vida. Se a guilda cair, leva o XP dos monstros que derrubou. Cada guilda pode entrar de novo depois de 30 minutos.</p>
       </div>
       <div class="bc">
-        <h3>GvG na floresta <span class="tag">EM BREVE</span></h3>
-        <p>Guilda contra guilda, na floresta.</p>
+        <h3>GvG na floresta</h3>
+        <div class="quem">GUILDA CONTRA GUILDA</div>
         <svg class="cena" viewBox="0 0 400 120" aria-hidden="true">
           <g fill="#14301f"><path d="M40 120 L70 30 L100 120Z"/><path d="M300 120 L335 20 L370 120Z"/><path d="M90 120 L112 55 L134 120Z"/><path d="M262 120 L284 60 L306 120Z"/></g>
           <path d="M150 110 L250 20" stroke="#e8eef4" stroke-width="6" stroke-linecap="round"/><path d="M250 110 L150 20" stroke="#e8eef4" stroke-width="6" stroke-linecap="round"/>
           <rect x="140" y="102" width="26" height="8" rx="2" fill="#f2b544" transform="rotate(-42 153 106)"/><rect x="234" y="102" width="26" height="8" rx="2" fill="#f2b544" transform="rotate(42 247 106)"/>
           <circle class="tocha" cx="200" cy="64" r="12" fill="#ff7a2a" opacity=".8"/>
         </svg>
+        <ol class="passo">
+          <li><span>O líder desafia: <code>!guild gvg NomeDaGuilda</code> (ou o @ do líder dela).</span></li>
+          <li><span>O líder da outra guilda tem 60 segundos para responder <code>!guild gvg aceitar</code> ou <code>!guild gvg recusar</code>.</span></li>
+          <li><span>As duas guildas precisam estar inteiras na live.</span></li>
+          <li><span>A batalha roda sozinha na tela, por rodadas, até sobrar só um lado de pé.</span></li>
+        </ol>
+        <div class="premio"><span>Quem vence: <b>+40 XP</b> por urso</span><span>Quem perde: <b>+10 XP</b> por urso</span></div>
+        <p class="nota2">Ninguém perde XP. O nível médio das guildas pode ter no máximo 3 de diferença. A chance de vencer pesa o nível médio e quantos ursos cada guilda tem. Cada guilda pode jogar um GvG a cada 15 minutos. Só cabe uma batalha na tela por vez (duelo, Dungeon ou GvG).</p>
       </div>
     </div>
   </div>
@@ -368,7 +390,10 @@ const CMDS = [
   ['!guild ranking','As 5 guildas mais fortes','Todos'],
   ['!guild sair','Sai da sua guilda','Membros'],
   ['!guild expulsar @nome','Tira alguém da guilda','Líder'],
-  ['!guild desfazer','Acaba com a guilda','Líder']
+  ['!guild desfazer','Acaba com a guilda','Líder'],
+  ['!guild dungeon','Leva a guilda para a Dungeon (todos na live)','Líder'],
+  ['!guild gvg NomeDaGuilda','Desafia outra guilda para o GvG','Líder'],
+  ['!guild gvg aceitar','Aceita o GvG (ou: !guild gvg recusar)','Líder desafiado']
 ];
 document.getElementById('tabCmd').innerHTML = CMDS.map(c => `<tr><td><code>${c[0]}</code></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
 
